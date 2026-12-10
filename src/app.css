@@ -1,0 +1,280 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* top bar: hidden by default, fades in on hover, fades out 10s after */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  background: transparent;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 20;
+}
+
+.top-bar-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: var(--hover-bg);
+}
+
+.file-menu {
+  position: relative;
+}
+
+.file-menu-panel {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  width: 220px;
+  max-height: 320px;
+  overflow-y: auto;
+  background: var(--bg);
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  padding: 10px 8px;
+  z-index: 25;
+}
+
+.file-menu-empty {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 4px 8px;
+}
+
+.file-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 13px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.file-menu-item:hover {
+  background: var(--hover-bg);
+}
+
+.file-menu-item[data-active='true'] {
+  color: var(--accent);
+}
+
+.file-menu-pin {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.file-menu-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-bar-caret {
+  color: var(--text-muted);
+}
+
+.top-bar-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+.title-text,
+.title-input {
+  font-size: 14px;
+  color: var(--text);
+  cursor: text;
+}
+
+.title-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+}
+
+.pin-button {
+  margin-left: auto;
+  color: var(--text-muted);
+}
+
+/* hidden outline panel: a thin hover zone on the left edge */
+.outline-zone {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  z-index: 15;
+}
+
+.outline-handle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--border);
+}
+
+.outline-panel {
+  position: absolute;
+  left: 0;
+  top: 80px;
+  width: 220px;
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+  background: var(--bg);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 8px;
+}
+
+.outline-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 4px 8px 8px;
+}
+
+.outline-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 13px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.outline-item:hover {
+  background: var(--hover-bg);
+}
+
+/* writing canvas */
+.writing-area {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 100px 24px;
+}
+
+.writing-surface {
+  width: 100%;
+  max-width: 680px;
+  outline: none;
+}
+
+.writing-surface p {
+  margin: 0 0 1em;
+}
+
+.writing-surface h1,
+.writing-surface h2,
+.writing-surface h3 {
+  font-weight: 500;
+  margin: 1.2em 0 0.4em;
+}
+
+.writing-surface .dim {
+  color: var(--text-muted);
+}
+
+.writing-surface hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2em 0;
+}
+
+.writing-surface p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--text-muted);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* inline selection toolbar */
+.bubble-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 5px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.bubble-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+  margin: 0 2px;
+}
+
+.bubble-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.bubble-item:hover {
+  background: var(--hover-bg);
+}
+
+.bubble-item[data-active='true'] {
+  background: var(--hover-bg);
+  color: var(--accent);
+}

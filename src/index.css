@@ -1,0 +1,20 @@
+:root {
+  --text: #3a3a3a;
+  --text-muted: #9a9a9a;
+  --bg: #ffffff;
+  --border: #e5e4e7;
+  --hover-bg: #f2f1f4;
+  --accent: #6b5bff;
+  color-scheme: light;
+  font: 18px/1.7 system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
