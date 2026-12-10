@@ -1,4 +1,4 @@
-import { get, set, update } from 'idb-keyval'
+import { del, get, set, update } from 'idb-keyval'
 
 const INDEX_KEY = 'doc-index'
 const CURRENT_KEY = 'current-doc-id'
@@ -57,6 +57,14 @@ export async function setCurrentDocId(id) {
 
 export async function getCurrentDocId() {
   return get(CURRENT_KEY)
+}
+
+export async function deleteDocument(id) {
+  await update(INDEX_KEY, (ids) => (ids ?? []).filter((existing) => existing !== id))
+  await del(docKey(id))
+
+  const currentId = await getCurrentDocId()
+  if (currentId === id) await del(CURRENT_KEY)
 }
 
 export async function openDocument(id) {

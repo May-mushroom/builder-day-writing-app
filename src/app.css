@@ -70,11 +70,18 @@
   padding: 4px 8px;
 }
 
+.file-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
 .file-menu-item {
   display: flex;
   align-items: center;
   gap: 6px;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   text-align: left;
   background: none;
   border: none;
@@ -83,6 +90,25 @@
   padding: 6px 8px;
   border-radius: 6px;
   cursor: pointer;
+}
+
+.file-menu-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.file-menu-delete:hover {
+  background: var(--hover-bg);
+  color: var(--text);
 }
 
 .file-menu-item:hover {

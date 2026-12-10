@@ -13,6 +13,7 @@ export default function TopBar({
   documents,
   currentId,
   onOpen,
+  onDelete,
 }) {
   const [visible, setVisible] = useState(true)
   const [editingTitle, setEditingTitle] = useState(false)
@@ -49,7 +50,7 @@ export default function TopBar({
       <button className="icon-button" title="New file" onClick={onNew}>
         <FilePlus size={18} />
       </button>
-      <FileMenu documents={documents} currentId={currentId} onOpen={onOpen} />
+      <FileMenu documents={documents} currentId={currentId} onOpen={onOpen} onDelete={onDelete} />
       <ChevronDown size={14} className="top-bar-caret" />
       <span className="top-bar-divider" />
       {editingTitle ? (

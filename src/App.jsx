@@ -4,10 +4,17 @@ import Outline from './components/Outline'
 import Editor, { useWritingEditor } from './components/Editor'
 import BubbleToolbar from './components/BubbleToolbar'
 import { useOutline } from './editor/useOutline'
-import { createDocument, listDocuments, loadCurrentDocument, openDocument, saveDocument } from './storage/db'
+import {
+  createDocument,
+  deleteDocument,
+  listDocuments,
+  loadCurrentDocument,
+  openDocument,
+  saveDocument,
+} from './storage/db'
 import './app.css'
 
-function Workspace({ initialDoc, documents, onDocSaved, onNew, onOpen }) {
+function Workspace({ initialDoc, documents, onDocSaved, onNew, onOpen, onDelete }) {
   const [doc, setDoc] = useState(initialDoc)
   const saveTimer = useRef(null)
 
@@ -40,10 +47,14 @@ function Workspace({ initialDoc, documents, onDocSaved, onNew, onOpen }) {
         pinned={doc.pinned}
         onTitleChange={(title) => updateDoc({ title })}
         onTogglePin={() => updateDoc({ pinned: !doc.pinned })}
-        onNew={onNew}
+        onNew={() => {
+          if (editor && editor.isEmpty) return
+          onNew()
+        }}
         documents={documents}
         currentId={doc.id}
         onOpen={onOpen}
+        onDelete={onDelete}
       />
       <Outline headings={headings} onJump={jumpTo} />
       <main className="writing-area">
@@ -85,6 +96,18 @@ function App() {
         if (id === doc.id) return
         openDocument(id).then((opened) => {
           if (opened) setDoc(opened)
+        })
+      }}
+      onDelete={(id) => {
+        deleteDocument(id).then(async () => {
+          if (id !== doc.id) {
+            refreshList()
+            return
+          }
+          const remaining = await listDocuments()
+          const next = remaining.length > 0 ? await openDocument(remaining[0].id) : await createDocument()
+          setDoc(next)
+          refreshList()
         })
       }}
     />
