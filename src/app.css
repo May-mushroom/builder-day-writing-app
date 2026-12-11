@@ -30,7 +30,7 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 48px;
+  height: 38px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -208,35 +208,45 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-/* hidden outline panel: a thin hover zone on the left edge */
+/* outline minimap: always-visible dashes on the right edge, panel on hover */
 .outline-zone {
   position: fixed;
-  left: 0;
+  right: 0;
   top: 0;
   bottom: 0;
-  width: 14px;
+  width: 80px;
   z-index: 15;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding-top: 33vh;
 }
 
-.outline-handle {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
+.outline-dashes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding-right: 42px;
+  transition: opacity 0.15s ease;
+}
+
+.outline-dash {
+  height: 2px;
+  border-radius: 1px;
   background: var(--border);
 }
 
 .outline-panel {
   position: absolute;
-  left: 0;
-  top: 80px;
+  right: 42px;
+  top: 33vh;
   width: 220px;
   max-height: calc(100vh - 160px);
   overflow-y: auto;
   background: var(--bg);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-  border-radius: 0 10px 10px 0;
+  border-radius: 10px 0 0 10px;
   padding: 12px 8px;
 }
 
@@ -295,7 +305,7 @@
   width: 2px;
   background: var(--text);
   pointer-events: none;
-  transition: transform 0.08s ease;
+  transition: transform 0.12s ease;
   display: none;
 }
 

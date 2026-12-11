@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 const HIDE_DELAY = 10000
-export const TOP_BAR_HEIGHT = 48
+export const TOP_BAR_HEIGHT = 38
 
 export function useTopBarVisibility() {
   const [visible, setVisible] = useState(true)

@@ -3,14 +3,15 @@ import { useState } from 'react'
 export default function Outline({ headings, onJump }) {
   const [open, setOpen] = useState(false)
 
+  if (headings.length === 0) return null
+
   return (
     <div
       className="outline-zone"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
-      <div className="outline-handle" />
-      {open && headings.length > 0 && (
+      {open && (
         <div className="outline-panel">
           <p className="outline-label">Outline</p>
           {headings.map((h) => (
@@ -25,6 +26,15 @@ export default function Outline({ headings, onJump }) {
           ))}
         </div>
       )}
+      <div className="outline-dashes" style={{ opacity: open ? 0 : 1 }}>
+        {headings.map((h) => (
+          <div
+            key={h.id}
+            className="outline-dash"
+            style={{ width: Math.max(10, 24 - (h.level - 1) * 6) }}
+          />
+        ))}
+      </div>
     </div>
   )
 }
