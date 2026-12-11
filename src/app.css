@@ -4,6 +4,26 @@
   flex-direction: column;
 }
 
+.scroll-fade {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 40px;
+  pointer-events: none;
+  z-index: 18;
+  transition: opacity 0.2s ease, top 0.2s ease;
+}
+
+.scroll-fade-top {
+  top: 0;
+  background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 15%, rgba(255, 255, 255, 0) 100%);
+}
+
+.scroll-fade-bottom {
+  bottom: 0;
+  background: linear-gradient(to top, var(--bg) 0%, var(--bg) 15%, rgba(255, 255, 255, 0) 100%);
+}
+
 /* top bar: hidden by default, fades in on hover, fades out 10s after */
 .top-bar {
   position: fixed;
@@ -15,7 +35,7 @@
   align-items: center;
   gap: 10px;
   padding: 0 20px;
-  background: transparent;
+  background: var(--bg);
   opacity: 0;
   transform: translateY(-6px);
   pointer-events: none;
@@ -156,8 +176,36 @@
 }
 
 .pin-button {
-  margin-left: auto;
   color: var(--text-muted);
+}
+
+.mode-toggle {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--hover-bg);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.mode-toggle-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.mode-toggle-item[data-active='true'] {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 /* hidden outline panel: a thin hover zone on the left edge */
@@ -225,13 +273,45 @@
   flex: 1;
   display: flex;
   justify-content: center;
-  padding: 100px 24px;
+  padding: 100px 24px 16px;
+}
+
+.editor-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
 }
 
 .writing-surface {
   width: 100%;
-  max-width: 680px;
   outline: none;
+  caret-color: transparent;
+}
+
+.fake-caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  background: var(--text);
+  pointer-events: none;
+  transition: transform 0.08s ease;
+  display: none;
+}
+
+.fake-caret-visible {
+  display: block;
+  opacity: 1;
+}
+
+.fake-caret-resting {
+  animation: caret-blink 1.8s step-end infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 .writing-surface p {

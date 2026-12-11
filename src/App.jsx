@@ -3,7 +3,9 @@ import TopBar from './components/TopBar'
 import Outline from './components/Outline'
 import Editor, { useWritingEditor } from './components/Editor'
 import BubbleToolbar from './components/BubbleToolbar'
+import ScrollFade from './components/ScrollFade'
 import { useOutline } from './editor/useOutline'
+import { TOP_BAR_HEIGHT, useTopBarVisibility } from './editor/useTopBarVisibility'
 import {
   createDocument,
   deleteDocument,
@@ -14,12 +16,13 @@ import {
 } from './storage/db'
 import './app.css'
 
-function Workspace({ initialDoc, documents, onDocSaved, onNew, onOpen, onDelete }) {
+function Workspace({ initialDoc, documents, onDocSaved, onNew, onOpen, onDelete, mode, onModeChange }) {
   const [doc, setDoc] = useState(initialDoc)
   const saveTimer = useRef(null)
 
   const editor = useWritingEditor({
     content: initialDoc.content,
+    editable: mode === 'write',
     onUpdate: (html) => {
       setDoc((prev) => {
         const next = { ...prev, content: html }
@@ -30,7 +33,12 @@ function Workspace({ initialDoc, documents, onDocSaved, onNew, onOpen, onDelete 
     },
   })
 
+  useEffect(() => {
+    if (editor) editor.setEditable(mode === 'write')
+  }, [editor, mode])
+
   const { headings, jumpTo } = useOutline(editor)
+  const topBarVisible = useTopBarVisibility()
 
   const updateDoc = (patch) => {
     setDoc((prev) => {
@@ -55,11 +63,15 @@ function Workspace({ initialDoc, documents, onDocSaved, onNew, onOpen, onDelete 
         currentId={doc.id}
         onOpen={onOpen}
         onDelete={onDelete}
+        mode={mode}
+        onToggleMode={onModeChange}
+        visible={topBarVisible}
       />
       <Outline headings={headings} onJump={jumpTo} />
+      <ScrollFade topOffset={topBarVisible ? TOP_BAR_HEIGHT : 0} />
       <main className="writing-area">
         <Editor editor={editor} />
-        <BubbleToolbar editor={editor} />
+        {mode === 'write' && <BubbleToolbar editor={editor} />}
       </main>
     </div>
   )
@@ -68,6 +80,7 @@ function Workspace({ initialDoc, documents, onDocSaved, onNew, onOpen, onDelete 
 function App() {
   const [doc, setDoc] = useState(null)
   const [documents, setDocuments] = useState([])
+  const [mode, setMode] = useState('write')
 
   const refreshList = () => listDocuments().then(setDocuments)
 
@@ -86,6 +99,8 @@ function App() {
       initialDoc={doc}
       documents={documents}
       onDocSaved={refreshList}
+      mode={mode}
+      onModeChange={setMode}
       onNew={() => {
         createDocument().then((fresh) => {
           setDoc(fresh)
